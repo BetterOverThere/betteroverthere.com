@@ -1,0 +1,262 @@
+@font-face {
+  font-family: "Anton";
+  src: url("/fonts/Anton-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --navy: #071b3e;
+  --navy-deep: #041226;
+  --cream: #fff1c4;
+  --yellow: #ffd600;
+  --orange: #ff8900;
+  --cyan: #00d6ff;
+  --card: #0c274f;
+  --line: rgba(255, 241, 196, 0.18);
+  --focus: #ffd600;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--navy);
+  color: var(--cream);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  background:
+    radial-gradient(1200px 480px at 50% -80px, rgba(0, 214, 255, 0.12), transparent 60%),
+    var(--navy);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--cyan);
+}
+
+a:hover {
+  color: var(--yellow);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  z-index: 10;
+  padding: 0.6rem 0.9rem;
+  background: var(--yellow);
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0.4rem;
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+.hero,
+main,
+footer {
+  width: min(40rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.hero {
+  padding: 1.5rem 0 0.5rem;
+  text-align: center;
+}
+
+.logo-heading {
+  margin: 0 auto 0.85rem;
+  width: min(18.5rem, 82vw);
+}
+
+.logo-heading picture,
+.logo-still {
+  display: block;
+  width: 100%;
+}
+
+h1,
+h2 {
+  font-family: "Anton", Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 0.95;
+}
+
+.tagline {
+  margin: 0;
+  color: var(--cream);
+  font-size: 1.05rem;
+}
+
+main {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 0 2rem;
+}
+
+.links {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.15rem;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-youtube {
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+.btn-youtube:hover {
+  background: #ffe56a;
+  color: var(--navy);
+}
+
+.btn-x {
+  background: transparent;
+  color: var(--cream);
+  border: 2px solid var(--cream);
+}
+
+.btn-x:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.card {
+  padding: 1.15rem 1.15rem 1.2rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.card h2 {
+  margin: 0 0 0.55rem;
+  font-size: 1.7rem;
+  color: var(--cream);
+  text-transform: uppercase;
+}
+
+.card p {
+  margin: 0 0 0.7rem;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.featured {
+  border-color: rgba(0, 214, 255, 0.45);
+}
+
+.featured-video {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.featured-video:hover {
+  color: inherit;
+  border-color: var(--cyan);
+}
+
+.featured-video img {
+  width: 100%;
+  margin: 0 0 0.85rem;
+  border-radius: 0.65rem;
+}
+
+.featured-video h2 {
+  margin-bottom: 0.15rem;
+}
+
+.featured-video .text-link {
+  color: var(--cyan);
+}
+
+.featured-video:hover .text-link {
+  color: var(--yellow);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+  text-underline-offset: 0.18em;
+}
+
+.disclosure {
+  font-size: 0.95rem;
+}
+
+footer {
+  padding: 0 0 2rem;
+  color: var(--cream);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+footer p {
+  margin: 0.2rem 0;
+}
+
+@media (min-width: 40rem) {
+  .hero {
+    padding-top: 2.25rem;
+  }
+
+  .logo-heading {
+    width: 21rem;
+  }
+
+  .links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card {
+    padding: 1.35rem 1.4rem 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
