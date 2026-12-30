@@ -114,6 +114,11 @@ h2 {
   font-size: 1.05rem;
 }
 
+.home-tagline {
+  font-size: clamp(1.4rem, 5.5vw, 1.6rem);
+  text-wrap: balance;
+}
+
 main {
   display: grid;
   gap: 1rem;
