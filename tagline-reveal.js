@@ -2,70 +2,47 @@
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var sticker = document.querySelector(".home-tagline");
-  var slot = document.querySelector(".tagline-reveal");
-  if (!sticker || !slot) return;
+  if (!sticker) return;
 
-  var REVEAL_PX = 140;
+  var SHOW_AT = 28;
+  var HIDE_AT = 6;
+  var revealed = false;
   var ticking = false;
 
-  function enabled() {
-    return root.classList.contains("tagline-scroll") && !reduce.matches;
-  }
-
-  function measure() {
-    var height = sticker.getBoundingClientRect().height;
-    var gap = parseFloat(getComputedStyle(root).fontSize) * 0.85;
-    root.style.setProperty("--reveal-distance", height + gap + "px");
+  function setRevealed(next) {
+    if (revealed === next) return;
+    revealed = next;
+    root.classList.toggle("tagline-revealed", revealed);
   }
 
   function update() {
     ticking = false;
-    if (!enabled()) return;
+    if (!root.classList.contains("tagline-scroll") || reduce.matches) return;
     var y = window.scrollY || window.pageYOffset || 0;
     if (y < 0) y = 0;
-    var progress = y >= REVEAL_PX ? 1 : y / REVEAL_PX;
-    root.style.setProperty("--reveal", String(progress));
+    if (!revealed && y >= SHOW_AT) setRevealed(true);
+    else if (revealed && y <= HIDE_AT) setRevealed(false);
   }
 
   function onScroll() {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(update);
-    }
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
   }
 
   function syncMode() {
     if (reduce.matches) {
       root.classList.remove("tagline-scroll");
-      root.style.removeProperty("--reveal");
-      root.style.removeProperty("--reveal-distance");
+      root.classList.remove("tagline-revealed");
+      revealed = false;
       return;
     }
     root.classList.add("tagline-scroll");
-    measure();
     update();
   }
 
   syncMode();
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", function () {
-    if (!enabled()) return;
-    measure();
-    update();
-  });
-  window.addEventListener("load", function () {
-    if (!enabled()) return;
-    measure();
-    update();
-  });
-  var stickerImg = sticker.querySelector("img");
-  if (stickerImg) {
-    stickerImg.addEventListener("load", function () {
-      if (!enabled()) return;
-      measure();
-      update();
-    });
-  }
   if (typeof reduce.addEventListener === "function") {
     reduce.addEventListener("change", syncMode);
   } else if (typeof reduce.addListener === "function") {

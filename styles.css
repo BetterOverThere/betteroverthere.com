@@ -128,8 +128,6 @@ h2 {
 }
 
 html.tagline-scroll {
-  --reveal: 0;
-  --reveal-distance: 0px;
   overflow-anchor: none;
 }
 
@@ -142,16 +140,27 @@ html.tagline-scroll .logo-heading {
 html.tagline-scroll .tagline-reveal {
   position: relative;
   z-index: 1;
-  height: calc(var(--reveal) * var(--reveal-distance));
+  padding-top: 0.85rem;
   overflow: hidden;
+  overflow-anchor: none;
 }
 
 html.tagline-scroll .home-tagline {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  margin: 0;
-  transform: translateX(-50%);
+  transform: translate3d(0, calc(-100% - 0.85rem), 0);
+  transition: transform 350ms ease-out;
+  will-change: transform;
+}
+
+html.tagline-scroll.tagline-revealed .home-tagline {
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.tagline-scroll .home-tagline,
+  html.tagline-scroll.tagline-revealed .home-tagline {
+    transform: none;
+    transition: none;
+  }
 }
 
 main {
