@@ -128,6 +128,7 @@ h2 {
 }
 
 html.tagline-scroll {
+  --sticker-shift: calc(var(--logo-width) * 1020 / 2400);
   overflow-anchor: none;
 }
 
@@ -155,9 +156,25 @@ html.tagline-scroll.tagline-revealed .home-tagline {
   transform: translate3d(0, 0, 0);
 }
 
+html.tagline-scroll main,
+html.tagline-scroll footer {
+  transform: translate3d(0, calc(-1 * var(--sticker-shift)), 0);
+  transition: transform 350ms ease-out;
+  will-change: transform;
+}
+
+html.tagline-scroll.tagline-revealed main,
+html.tagline-scroll.tagline-revealed footer {
+  transform: translate3d(0, 0, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.tagline-scroll .home-tagline,
-  html.tagline-scroll.tagline-revealed .home-tagline {
+  html.tagline-scroll.tagline-revealed .home-tagline,
+  html.tagline-scroll main,
+  html.tagline-scroll footer,
+  html.tagline-scroll.tagline-revealed main,
+  html.tagline-scroll.tagline-revealed footer {
     transform: none;
     transition: none;
   }
