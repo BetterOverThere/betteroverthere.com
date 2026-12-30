@@ -13,6 +13,19 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <style>
+    .app-store-badge {
+      margin: 0;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+    }
+    .app-store-badge img {
+      height: 40px;
+      width: auto;
+      max-width: none;
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -36,9 +49,16 @@
       <p>Tapa Mapa is a timed geography quiz on a 3D globe you can spin. Drag to turn it, pinch or double-tap to zoom, and tap the country. Fast, correct answers score more. A wrong tap or a timeout lights up the country you were looking for.</p>
     </section>
 
+    <!-- TODO: replace href with App Store URL at launch -->
+    <p class="app-store-badge">
+      <a id="download" href="#download" aria-disabled="true">
+        <img src="/media/download-on-the-app-store-badge.svg" width="120" height="40" alt="Download on the App Store">
+      </a>
+    </p>
+
     <section class="card" id="privacy" aria-labelledby="privacy-title">
       <h2 id="privacy-title">Privacy</h2>
-      <p>Tapa Mapa collects no personal data. There is no account, no ads, no analytics, and no tracking. Your scores and settings stay on your device, and the app works without an internet connection. Questions: <a href="mailto:mail@betteroverthere.com">mail@betteroverthere.com</a>.</p>
+      <p>Tapa Mapa collects no personal data. There is no account, no ads, no analytics, and no tracking. Your scores and settings stay on your device, and the app works without an internet connection. Questions: reach us on <a href="https://x.com/betteroverthere">X</a>.</p>
     </section>
   </main>
 
