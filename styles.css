@@ -116,7 +116,7 @@ h2 {
 
 .home-tagline {
   display: block;
-  width: min(22rem, 100%);
+  width: min(16.5rem, 75%);
   height: auto;
   margin: 0 auto;
 }
