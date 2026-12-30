@@ -132,6 +132,12 @@ html.tagline-scroll {
   overflow-anchor: none;
 }
 
+html.tagline-scroll .hero,
+html.tagline-scroll .tagline-reveal,
+html.tagline-scroll .home-tagline {
+  pointer-events: none;
+}
+
 html.tagline-scroll .logo-heading {
   position: relative;
   z-index: 2;
@@ -158,6 +164,8 @@ html.tagline-scroll.tagline-revealed .home-tagline {
 
 html.tagline-scroll main,
 html.tagline-scroll footer {
+  position: relative;
+  z-index: 3;
   transform: translate3d(0, calc(-1 * var(--sticker-shift)), 0);
   transition: transform 350ms ease-out;
   will-change: transform;
