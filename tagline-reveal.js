@@ -58,6 +58,14 @@
     measure();
     update();
   });
+  var stickerImg = sticker.querySelector("img");
+  if (stickerImg) {
+    stickerImg.addEventListener("load", function () {
+      if (!enabled()) return;
+      measure();
+      update();
+    });
+  }
   if (typeof reduce.addEventListener === "function") {
     reduce.addEventListener("change", syncMode);
   } else if (typeof reduce.addListener === "function") {

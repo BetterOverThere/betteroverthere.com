@@ -7,6 +7,7 @@
 }
 
 :root {
+  --logo-width: min(18.5rem, 82vw);
   --navy: #071b3e;
   --navy-deep: #041226;
   --cream: #fff1c4;
@@ -91,7 +92,7 @@ footer {
 
 .logo-heading {
   margin: 0 auto 0.85rem;
-  width: min(18.5rem, 82vw);
+  width: var(--logo-width);
 }
 
 .logo-heading picture,
@@ -116,7 +117,7 @@ h2 {
 
 .home-tagline {
   display: block;
-  width: min(16.5rem, 75%);
+  width: var(--logo-width);
   height: auto;
   margin: 0 auto;
 }
@@ -325,8 +326,8 @@ footer p {
     padding-top: 2.25rem;
   }
 
-  .logo-heading {
-    width: 21rem;
+  :root {
+    --logo-width: 21rem;
   }
 
   .links {
