@@ -138,6 +138,12 @@ main {
   text-align: center;
 }
 
+.btn svg {
+  display: block;
+  height: 1.35rem;
+  width: auto;
+}
+
 .btn-youtube {
   background: #ff0000;
   color: #fff;
