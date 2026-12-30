@@ -154,12 +154,7 @@ html.tagline-scroll .tagline-reveal {
 
 html.tagline-scroll .home-tagline {
   transform: translate3d(0, calc(-100% - 0.85rem), 0);
-  transition: transform 350ms ease-out;
   will-change: transform;
-}
-
-html.tagline-scroll.tagline-revealed .home-tagline {
-  transform: translate3d(0, 0, 0);
 }
 
 html.tagline-scroll main,
@@ -167,24 +162,40 @@ html.tagline-scroll footer {
   position: relative;
   z-index: 3;
   transform: translate3d(0, calc(-1 * var(--sticker-shift)), 0);
-  transition: transform 350ms ease-out;
   will-change: transform;
 }
 
-html.tagline-scroll.tagline-revealed main,
-html.tagline-scroll.tagline-revealed footer {
-  transform: translate3d(0, 0, 0);
+@keyframes tagline-slide {
+  from { transform: translate3d(0, calc(-100% - 0.85rem), 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes tagline-content-slide {
+  from { transform: translate3d(0, calc(-1 * var(--sticker-shift)), 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@supports (animation-timeline: scroll(root)) {
+  html.tagline-scroll .home-tagline {
+    animation: tagline-slide linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 180px;
+  }
+
+  html.tagline-scroll main,
+  html.tagline-scroll footer {
+    animation: tagline-content-slide linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 180px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html.tagline-scroll .home-tagline,
-  html.tagline-scroll.tagline-revealed .home-tagline,
   html.tagline-scroll main,
-  html.tagline-scroll footer,
-  html.tagline-scroll.tagline-revealed main,
-  html.tagline-scroll.tagline-revealed footer {
+  html.tagline-scroll footer {
+    animation: none;
     transform: none;
-    transition: none;
   }
 }
 
