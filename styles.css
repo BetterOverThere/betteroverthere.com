@@ -139,24 +139,27 @@ main {
 }
 
 .btn-youtube {
-  background: var(--yellow);
-  color: var(--navy);
+  background: #ff0000;
+  color: #fff;
 }
 
-.btn-youtube:hover {
-  background: #ffe56a;
-  color: var(--navy);
+.btn-youtube:hover,
+.btn-youtube:focus-visible {
+  background: #cc0000;
+  color: #fff;
 }
 
 .btn-x {
-  background: transparent;
-  color: var(--cream);
-  border: 2px solid var(--cream);
+  background: #000;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.55);
 }
 
-.btn-x:hover {
-  border-color: var(--cyan);
-  color: var(--cyan);
+.btn-x:hover,
+.btn-x:focus-visible {
+  background: #1a1a1a;
+  border-color: #fff;
+  color: #fff;
 }
 
 .card {
