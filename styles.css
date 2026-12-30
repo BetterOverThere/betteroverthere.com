@@ -200,7 +200,8 @@ main {
   text-decoration: none;
 }
 
-.featured-video:hover {
+.featured-video:hover,
+.featured-video:focus-visible {
   color: inherit;
   border-color: var(--cyan);
 }
@@ -212,23 +213,7 @@ main {
 }
 
 .featured-video h2 {
-  margin-bottom: 0.15rem;
-}
-
-.featured-video .text-link {
-  color: var(--cyan);
-}
-
-.featured-video:hover .text-link {
-  color: var(--yellow);
-}
-
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  font-weight: 700;
-  text-underline-offset: 0.18em;
+  margin-bottom: 0;
 }
 
 footer {
