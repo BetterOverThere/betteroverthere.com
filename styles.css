@@ -126,6 +126,33 @@ h2 {
   height: auto;
 }
 
+html.tagline-scroll {
+  --reveal: 0;
+  --reveal-distance: 0px;
+  overflow-anchor: none;
+}
+
+html.tagline-scroll .logo-heading {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 0;
+}
+
+html.tagline-scroll .tagline-reveal {
+  position: relative;
+  z-index: 1;
+  height: calc(var(--reveal) * var(--reveal-distance));
+  overflow: hidden;
+}
+
+html.tagline-scroll .home-tagline {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  margin: 0;
+  transform: translateX(-50%);
+}
+
 main {
   display: grid;
   gap: 1rem;

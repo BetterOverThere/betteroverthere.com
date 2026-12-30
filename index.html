@@ -24,7 +24,14 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/fonts/Anton-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=10">
+  <link rel="stylesheet" href="/styles.css?v=11">
+  <script>
+    try {
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("tagline-scroll");
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -36,10 +43,12 @@
         <img class="logo-still" src="/media/logo-wordmark.png" width="1280" height="1093" alt="Better Over There">
       </picture>
     </h1>
-    <picture class="home-tagline">
-      <source srcset="/media/tagline-sticker-v4.webp" type="image/webp">
-      <img src="/media/tagline-sticker-v4.png" width="1400" height="595" alt="Discovering Adventure and a Better Life - Texas and Beyond">
-    </picture>
+    <div class="tagline-reveal">
+      <picture class="home-tagline">
+        <source srcset="/media/tagline-sticker-v4.webp" type="image/webp">
+        <img src="/media/tagline-sticker-v4.png" width="1400" height="595" alt="Discovering Adventure and a Better Life - Texas and Beyond">
+      </picture>
+    </div>
   </header>
 
   <main id="main">
@@ -76,5 +85,6 @@
   <footer>
     <p>© 2026 <a href="/">Better Over There</a> LLC</p>
   </footer>
+  <script src="/tagline-reveal.js?v=1" defer></script>
 </body>
 </html>
