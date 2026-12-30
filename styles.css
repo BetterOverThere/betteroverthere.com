@@ -115,8 +115,15 @@ h2 {
 }
 
 .home-tagline {
-  font-size: clamp(1.4rem, 5.5vw, 1.6rem);
-  text-wrap: balance;
+  display: block;
+  width: min(22rem, 100%);
+  height: auto;
+  margin: 0 auto;
+}
+
+.home-tagline img {
+  width: 100%;
+  height: auto;
 }
 
 main {
@@ -233,16 +240,40 @@ main {
   margin-bottom: 0;
 }
 
-.clock-phrase {
+.clock-phrase,
+.world-phrase,
+.pin-phrase {
   white-space: nowrap;
 }
 
-.clock-icon {
+.clock-icon,
+.globe-icon,
+.pin-icon {
   display: inline-block;
-  width: 0.72em;
-  height: 0.72em;
-  margin-left: 0.12em;
-  vertical-align: -0.06em;
+  height: 0.8456em;
+  vertical-align: baseline;
+  overflow: visible;
+}
+
+.globe-icon {
+  margin: 0 0.3305em 0 0.2754em;
+}
+
+.pin-icon {
+  margin: 0 0.3051em 0 0.3099em;
+}
+
+.clock-icon {
+  margin: 0 0.3121em;
+}
+
+.clock-icon,
+.pin-icon {
+  width: 0.6972em;
+}
+
+.globe-icon {
+  width: 0.8456em;
 }
 
 footer {
